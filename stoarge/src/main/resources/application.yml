@@ -6,13 +6,23 @@ spring:
     name: mall-stoarge-service
   cloud:
     nacos:
-      discovery:
+#      discovery:
+#        server-addr: 127.0.0.1:8848
+      config: #配置中心
         server-addr: 127.0.0.1:8848
-# datasource:
-#   url: jdbc:mysql://localhost:3306/db_write?useSSL=false&serverTimezone=UTC
-##   driver-class-name: com.mysql.cj.jdbc.Driver
-#   username: root
-#   password: 123456
+  config: #引入配置中心的配置文件
+    import:
+      - optional:nacos:${spring.application.name}.yml
+      - optional:nacos:db-common.yml # 数据库公共配置
+      - nacos:nacos-discovery.yml
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/db_write?useSSL=false&serverTimezone=UTC
+#    username: root
+#    password: 123456
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+logging:
+  level:
+    com.baomidou.dynamic: DEBUG  # 查看动态数据源加载日志
 
 
 
