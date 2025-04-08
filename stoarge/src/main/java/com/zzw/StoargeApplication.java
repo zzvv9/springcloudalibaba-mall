@@ -7,7 +7,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
 //开启注册中心（可加可不加）
-@EnableDiscoveryClient
+//@EnableDiscoveryClient
 //开启Openfeign
 @EnableFeignClients
 public class StoargeApplication {
