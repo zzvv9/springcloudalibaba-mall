@@ -8,8 +8,16 @@ spring:
     nacos:
       discovery:
         server-addr: 127.0.0.1:8848
+  data:
+    redis:
+      host: 192.168.86.100
+      port: 6379
+      password: 123456
+      database: 0
+      connect-timeout: 2000ms
 
-#      config: #配置中心
+
+  #      config: #配置中心
 #        server-addr: 127.0.0.1:8848
 #  config: #引入配置中心的配置文件
 #    import:
@@ -17,7 +25,7 @@ spring:
 #      - optional:nacos:db-common.yml # 数据库公共配置
 #      - nacos:nacos-discovery.yml
   datasource:
-    url: jdbc:mysql://localhost:3306/test_mall?useSSL=false&serverTimezone=UTC
+    url: jdbc:mysql://127.0.0.1:3306/test_mall?useSSL=false&serverTimezone=UTC
     username: root
     password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
